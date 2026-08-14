@@ -1,0 +1,174 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      body {
+          background: #eee;
+          margin: unset;
+          padding: unset;
+      }
+
+      canvas {
+          background: #ccc;
+      }
+      
+      .row {
+          display: flex;
+          flex-direction: row;
+      }
+      .col {
+          display: flex;
+          flex-direction: column;
+      }
+
+      .color {
+          width: 25px;
+          height: 25px;
+      }
+
+      .tool > button {
+          margin: 3px;
+      }
+
+      .group {
+          border: 1px solid #aaa;
+      }
+
+      #palette {
+          display: grid;
+          grid-template-columns: repeat(5, 25px);
+      }
+
+      #sizeDailog > div {
+          display: grid;
+          grid-template-columns: 100px 100px;
+          gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="col">
+      <div class="row">
+        <div class="col" style="width: 250px;">
+          <div class="group">
+            <div class="row">
+              <button id="newImage">新規作成</button>
+              <button id="openFile">開く</button>
+            </div>
+            <div class="row">
+              <button id="saveImage">上書き保存</button>
+              <button id="saveImageAs">別名で保存</button>
+            </div>
+            <div class="row">
+              <button id="undo">元に戻す</button>
+              <button id="redo">やり直し</button>
+            </div>
+            <div>
+              <button id="changeCanvasSize">表示領域サイズ変更</button>
+            </div>
+            <div>
+              <button id="fullscreen">フルスクリーンモード</button>
+            </div>
+          </div>
+          <div class="group">
+            表示倍率
+            <div class="row">
+              <input id="zoom" type="range" size="300" step="10" min="10" max="4000">
+              <input id="zoomText" type="number" step="10" min="10" max="4000" style="width: 50px">%
+            </div>
+          </div>
+          <div class="group">
+            表示位置
+            <div class="row">
+              X: <input id="offsetX" type="number" step="10" style="width: 80px">
+              Y: <input id="offsetY" type="number" step="10" style="width: 80px">
+            </div>
+          </div>
+          <div class="group">
+            <label>
+              <input id="gridCheckbox" type="checkbox">
+              グリッドを表示
+            </label>
+          </div>
+          <div class="group">
+            <div class="row">
+              <button id="pen">ペン</button>
+              <button id="dot">点描</button>
+              <button id="fill">塗潰し</button>
+            </div>
+            <div class="row">
+              <button id="select">選択</button>
+              <button id="clearSelection">選択解除</button>
+            </div>
+          </div>
+          <div class="group">
+            線の太さ
+            <div class="row">
+              <input id="lineWidth" type="range" step="1" min="1" max="100">
+              <input id="lineWidthText" type="number" min="1" max="100" step="1">
+            </div>
+          </div>
+          <div class="group">
+            透明度
+            <div class="row">
+              <input id="alpha" type="range" step="0.05" min="0.0" max="1.0">
+              <input id="alphaText" type="number" min="0.0" max="1.0" step="0.05">
+            </div>
+          </div>
+          <div class="group">
+            右ボタン
+            <div class="row">
+              <label><input id="rightButtonSpuit" type="radio" name="rightButton" checked>スポイト</label>
+              <label><input id="rightButtonColor2" type="radio" name="rightButton">カラー２</label>
+            </div>
+          </div>
+          <div class="group">
+            モード
+            <div class="row">
+              <label><input id="composite" type="radio" name="pixelMode" checked>合成</label>
+              <label><input id="override" type="radio" name="pixelMode">上書き</label>
+            </div>
+          </div>
+          <div class="group">
+            <div class="row">
+              <div id="paletteIndex">1</div>
+              <input id="color1" type="color">
+              <input id="color2" type="color">
+            </div>
+            <div id="palette">
+            </div>
+            <div class="row">
+              <button id="prevPalette">前のパレット</button>
+              <button id="nextPalette">次のパレット</button>
+            </div>
+            <div class="row">
+              <button id="loadPalette">パレット読込み</button>
+              <button id="exportPalette">パレット書出し</button>
+            </div>
+          </div>
+        </div>
+        <div id="container"></div>
+      </div>
+      <dialog id="sizeDailog" popover>
+        <div>
+          <div>幅</div><input id="width" type="number" min="1" max="4096">
+          <div>高さ</div><input id="height" type="number" min="1" max="4096">
+          <button id="sizeDailogOK">OK</button>
+          <button id="sizeDailogCancel">キャンセル</button>
+        </div>
+      </dialog>
+      <script src="global.js"></script>
+      <script src="palette.js"></script>
+      <script src="edit-target.js"></script>
+      <script src="mode/pen-mode.js"></script>
+      <script src="mode/dot-mode.js"></script>
+      <script src="mode/fill-mode.js"></script>
+      <script src="mode/select-mode.js"></script>
+      <script src="mode/paste-mode.js"></script>
+      <script src="functions.js"></script>
+      <script src="draw.js"></script>
+      <script src="handlers.js"></script>
+      <script src="keybind.js"></script>
+      <script src="main.js"></script>
+  </body>
+</html>

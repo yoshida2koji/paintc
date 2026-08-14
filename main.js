@@ -1,0 +1,6 @@
+setCanvasSize(window.innerWidth - 250, window.innerHeight - 10)
+editTarget = new EditTarget(null, 800, 600)
+changePalette()
+changeMode(elements.pen, penMode)
+updateEditTarge()
+updateCanvas()
